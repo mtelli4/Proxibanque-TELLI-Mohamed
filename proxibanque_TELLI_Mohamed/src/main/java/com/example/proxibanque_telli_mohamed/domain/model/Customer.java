@@ -1,5 +1,9 @@
 package com.example.proxibanque_telli_mohamed.domain.model;
 
+/**
+ * Client de la banque. Les opérations sur le solde sont portées par {@link Account},
+ * qui est seul responsable de ses règles (découvert, montants valides).
+ */
 public class Customer {
     private String lastname;
     private String firstname;
@@ -17,21 +21,7 @@ public class Customer {
         this.account = account;
     }
 
-    public void creditAccount(float amount) {
-        float balance = this.account.getBalance();
-        if (amount > 0)
-            this.account.setBalance(balance + amount);
-        else
-            throw new RuntimeException("Amount is negative or null. Try with a positive value");
-    }
-
-    public void debitAccount(float amount) {
-        float balance = this.account.getBalance();
-        if (balance - amount >= -this.account.getOverdraftLimit() && amount > 0)
-            this.account.setBalance(balance - amount);
-        else if (amount < 0)
-            throw new RuntimeException("Amount is negative or null. Try with a positive value");
-        else
-            throw new IllegalStateException("Account overdraft limit reached. Try with a smaller amount or credit your account before.");
+    public Account getAccount() {
+        return account;
     }
 }
