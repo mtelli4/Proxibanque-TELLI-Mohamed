@@ -19,13 +19,18 @@ public class Customer {
 
     public void creditAccount(float amount) {
         float balance = this.account.getBalance();
-        this.account.setBalance(balance + amount);
+        if (amount > 0)
+            this.account.setBalance(balance + amount);
+        else
+            throw new RuntimeException("Amount is negative or null. Try with a positive value");
     }
 
     public void debitAccount(float amount) {
         float balance = this.account.getBalance();
-        if (balance - amount >= -this.account.getOverdraftLimit())
+        if (balance - amount >= -this.account.getOverdraftLimit() && amount > 0)
             this.account.setBalance(balance - amount);
+        else if (amount < 0)
+            throw new RuntimeException("Amount is negative or null. Try with a positive value");
         else
             throw new IllegalStateException("Account overdraft limit reached. Try with a smaller amount or credit your account before.");
     }
