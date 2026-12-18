@@ -1,0 +1,9 @@
+# Config IntelliJ locale (projet parent ouvert par erreur)
+.idea/
+*.iml
+
+# Sujet du projet : non versionné
+*.pdf
+
+# macOS
+.DS_Store
