@@ -1,6 +1,5 @@
 package com.example.proxibanque_telli_mohamed.adapter.in.web.dto;
 
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Positive;
 
 public record TransferDto(

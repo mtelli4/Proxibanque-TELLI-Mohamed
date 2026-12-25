@@ -1,7 +1,9 @@
 package com.example.proxibanque_telli_mohamed.config;
 
+import com.example.proxibanque_telli_mohamed.application.AccountService;
 import com.example.proxibanque_telli_mohamed.application.TransferService;
 import com.example.proxibanque_telli_mohamed.domain.model.Account;
+import com.example.proxibanque_telli_mohamed.domain.port.in.AccountUseCase;
 import com.example.proxibanque_telli_mohamed.domain.port.in.TransferUseCase;
 import com.example.proxibanque_telli_mohamed.domain.port.out.AccountRepositoryPort;
 import org.springframework.boot.CommandLineRunner;
@@ -20,6 +22,11 @@ public class BeanConfig {
     @Bean
     TransferUseCase transferUseCase(AccountRepositoryPort accountRepository) {
         return new TransferService(accountRepository);
+    }
+
+    @Bean
+    AccountUseCase accountUseCase(AccountRepositoryPort accountRepository) {
+        return new AccountService(accountRepository);
     }
 
     @Bean
